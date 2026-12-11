@@ -15,14 +15,9 @@ The favicon system uses a custom geometric TR monogram in the established brand 
 - `trailor-ride-mark-mono-white.svg` — single-colour white mark on transparent background.
 - `trailor-ride-mark-mono-blue.svg` — single-colour blue mark on transparent background.
 
-## Generated application assets
+## Application assets
 - `app/icon.svg` — Next.js SVG icon route.
 - `app/apple-icon.png` — 180 × 180 Apple touch icon.
 - `app/favicon.ico` — multi-resolution ICO (16, 32, 48, 64).
-
-## PNG exports
-The `exports/` directory contains 16, 32, 48, 64, 128, and 256 pixel PNG renders of the primary icon.
-
-`favicon-preview.png` shows the symbol at small sizes for visual inspection.
 
 The SVG paths are hand-authored vector geometry; no raster artwork, external font, or remote asset is required.
