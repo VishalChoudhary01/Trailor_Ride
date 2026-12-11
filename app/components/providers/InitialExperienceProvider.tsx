@@ -23,9 +23,8 @@ export function useInitialExperience() {
 /**
  * Coordinates the initial brand reveal with the landing-page hero.
  *
- * The hero is unlocked only after the loader has completed its exit animation.
- * The document load event includes priority-loaded images; font readiness is
- * also checked so the first hero frame does not flash with fallback fonts.
+ * The page remains in the layout and can preload its priority assets, but is
+ * visually hidden until the loader's exit animation has fully completed.
  */
 export default function InitialExperienceProvider({
   children,
@@ -98,7 +97,12 @@ export default function InitialExperienceProvider({
 
   return (
     <InitialExperienceContext.Provider value={isLoaderComplete}>
-      {children}
+      <div
+        aria-hidden={!isLoaderComplete}
+        style={{ visibility: isLoaderComplete ? "visible" : "hidden" }}
+      >
+        {children}
+      </div>
       <BrandIntroLoader
         isPageReady={isPageReady}
         onComplete={() => setIsLoaderComplete(true)}

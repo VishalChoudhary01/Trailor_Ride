@@ -34,7 +34,9 @@ export default function BrandIntroLoader({
       {!canExit && (
         <m.div
           key="trailor-ride-brand-intro"
-          initial={{ opacity: 0 }}
+          // Keep the screen fully visible in the server-rendered HTML. Starting
+          // at opacity 0 lets the page flash before Motion hydrates.
+          initial={{ opacity: 1 }}
           animate={{ opacity: 1 }}
           exit={
             reducedMotion
